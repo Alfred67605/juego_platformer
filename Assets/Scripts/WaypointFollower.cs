@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +10,9 @@ public class WaypointFollower : MonoBehaviour
     [SerializeField] private float speed = 2f;
     private void Update()
     {
+        if (waypoints == null || waypoints.Length == 0) return;
+        if (waypoints[currentWaypointIndex] == null) return;
+
         if(Vector2.Distance(waypoints[currentWaypointIndex].transform.position, transform.position) < 0.1f)
         {
             currentWaypointIndex++;
